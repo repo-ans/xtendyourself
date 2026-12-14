@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navItems, siteInfo } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import PatternDivider from "@/components/PatternDivider";
@@ -59,6 +59,15 @@ const FLOATING_ICON =
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Prevent the homepage behind the mobile menu from scrolling while it's
+  // open — the dropdown panel below is given its own scroll instead.
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   return (
     <header className="bg-teal-dark text-white">
       {/* Desktop top row: social icons, logo, call/text */}
@@ -104,41 +113,87 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile top row: logo + animated hamburger only */}
-      <div className="flex items-center justify-between px-6 py-4 md:hidden">
-        <Link href="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
-          <Image
-            src="/images/xtend-yourself-logo-glow-teal.png"
-            alt="xTend Yourself Hair Salon"
-            width={287}
-            height={105}
-            className="h-11 w-auto"
-            priority
-          />
-        </Link>
-        <button
-          onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-12 w-12 flex-col items-center justify-center gap-1.5"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-menu"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+      {/* Mobile top row + dropdown: becomes a fixed, self-scrolling overlay
+          while open so the homepage behind it can't be scrolled. */}
+      <div
+        className={
+          mobileOpen ? "fixed inset-0 z-50 overflow-y-auto bg-teal-dark md:hidden" : "md:hidden"
+        }
+      >
+        <div className="flex items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
+            <Image
+              src="/images/xtend-yourself-logo-glow-teal.png"
+              alt="xTend Yourself Hair Salon"
+              width={287}
+              height={105}
+              className="h-11 w-auto"
+              priority
+            />
+          </Link>
+          <button
+            onClick={() => setMobileOpen((v) => !v)}
+            className="flex h-12 w-12 flex-col items-center justify-center gap-1.5"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            <span
+              className={`block h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ${
+                mobileOpen ? "translate-y-2 rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-6 rounded-full bg-white transition-opacity duration-300 ${
+                mobileOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ${
+                mobileOpen ? "-translate-y-2 -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* Mobile dropdown menu — animated open/close via CSS grid-rows */}
+        <nav
+          aria-label="Mobile"
+          className={`grid ${
+            mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          } transition-[grid-template-rows,opacity] duration-300 ease-in-out`}
         >
-          <span
-            className={`block h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ${
-              mobileOpen ? "translate-y-2 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-6 rounded-full bg-white transition-opacity duration-300 ${
-              mobileOpen ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ${
-              mobileOpen ? "-translate-y-2 -rotate-45" : ""
-            }`}
-          />
-        </button>
+          <div className="overflow-hidden">
+            <ul id="mobile-nav-menu" className="flex flex-col gap-1 border-t border-white/10 px-6 pb-6">
+              {navItems.map((item) => (
+                <li key={item.href} className="py-1">
+                  <Link
+                    href={item.href}
+                    className="block min-h-[48px] py-3 text-sm font-bold"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                  {item.children && (
+                    <ul className="ml-4 flex flex-col border-l border-white/20 pl-3">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            className="block min-h-[48px] py-3 text-xs text-white/85"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
       </div>
 
       <nav aria-label="Primary" className="hidden md:block">
@@ -173,45 +228,6 @@ export default function Header() {
             </li>
           ))}
         </ul>
-      </nav>
-
-      {/* Mobile dropdown menu — animated open/close via CSS grid-rows */}
-      <nav
-        aria-label="Mobile"
-        className={`grid md:hidden ${
-          mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        } transition-[grid-template-rows,opacity] duration-300 ease-in-out`}
-      >
-        <div className="overflow-hidden">
-          <ul id="mobile-nav-menu" className="flex flex-col gap-1 border-t border-white/10 px-6 pb-6">
-            {navItems.map((item) => (
-              <li key={item.href} className="py-1">
-                <Link
-                  href={item.href}
-                  className="block min-h-[48px] py-3 text-sm font-bold"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </Link>
-                {item.children && (
-                  <ul className="ml-4 flex flex-col border-l border-white/20 pl-3">
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          className="block min-h-[48px] py-3 text-xs text-white/85"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
       </nav>
 
       {/* Floating social + contact icons, mobile only */}
