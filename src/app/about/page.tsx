@@ -3,8 +3,7 @@ import PatternDivider from "@/components/PatternDivider";
 import Testimonials from "@/components/Testimonials";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { CITY, fullAddress } from "@/lib/nav";
-import { SITE } from "@/lib/site";
+import { CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
   title: `About Niki Z. | ${CITY}, AZ Hair Salon | xTend Yourself`,
@@ -51,14 +50,10 @@ export default function AboutPage() {
           <div className="bg-white p-8 text-ink/80">
             <h2 className="text-xl font-bold">Niki Z.</h2>
             <p className="mt-2">I am Niki, the owner of Xtend Yourself Hair Salon.</p>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-m-1 mt-1 inline-block p-1 text-sm text-ink/75 hover:text-teal-dark"
-            >
-              {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
-            </a>
+            <p className="mt-1 text-sm text-ink/75">
+              In the heart of Cave Creek, minutes from downtown. Private studio setting. Call for appointment
+              and directions.
+            </p>
 
             <h3 className="mt-5 font-bold">Certifications:</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">

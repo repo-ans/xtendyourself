@@ -14,7 +14,7 @@ export function hairSalonSchema() {
     url: SITE.url,
     telephone: SITE.phone,
     priceRange: "$$",
-    areaServed: `${SITE.city}, ${SITE.region}`,
+    areaServed: SITE.serviceAreas.map((name) => ({ "@type": "City", name })),
     image: `${SITE.url}/images/xtend-yourself-logo-glow-teal.png`,
     address: {
       "@type": "PostalAddress",
@@ -115,7 +115,35 @@ export function blogPostingSchema({
     datePublished,
     author: { "@type": "Person", name: author },
     publisher: { "@type": "Organization", name: SITE.name },
-    image: `${SITE.url}${image}`,
+    // Static posts pass a relative /images/... path; Supabase posts pass an
+    // already-absolute cover_image URL — don't double-prefix the latter.
+    image: /^https?:\/\//.test(image) ? image : `${SITE.url}${image}`,
     mainEntityOfPage: `${SITE.url}${path}`,
+  };
+}
+
+// Builds the HairSalon entity with its reviews/aggregateRating attached, for
+// the testimonials page only (so aggregateRating isn't duplicated site-wide).
+// Every review on that page displays 5 stars, so ratingValue 5 here matches
+// what's actually shown — nothing invented.
+export function hairSalonReviewSchema(reviews: { headline: string; body: string; name?: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    name: SITE.name,
+    url: SITE.url,
+    image: `${SITE.url}/images/xtend-yourself-logo-glow-teal.png`,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "5",
+      reviewCount: reviews.length,
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      name: r.headline,
+      reviewBody: r.body,
+      author: { "@type": "Person", name: r.name ?? "Verified Client" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+    })),
   };
 }

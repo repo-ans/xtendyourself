@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import Testimonials from "@/components/Testimonials";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { CITY, fullAddress } from "@/lib/nav";
+import { CITY } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
@@ -40,18 +40,29 @@ export default function ContactPage() {
             <p className="mt-2 text-sm text-ink/80">
               A private studio with just one client on the property at a time.
             </p>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-m-1 mb-5 inline-block p-1 text-sm text-ink/80 hover:text-teal-dark"
-            >
-              {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
-            </a>
+            <p className="mb-5 text-sm text-ink/80">
+              In the heart of Cave Creek, minutes from downtown. Private studio setting. Call for appointment
+              and directions.
+            </p>
             <ContactForm />
           </div>
         </div>
       </PatternDivider>
+
+      <section className="mx-auto max-w-5xl px-6 pb-16">
+        <h2 className="sr-only">Service area map</h2>
+        {/* City-level map only — exact street address is kept private and is not shown anywhere on the site. */}
+        <iframe
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(`${SITE.address.city}, ${SITE.address.region}`)}&z=11&output=embed`}
+          width="100%"
+          height="300"
+          style={{ border: 0 }}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title={`xTend Yourself Hair Salon service area — ${SITE.address.city}, ${SITE.address.region}`}
+          className="rounded-md shadow-xl"
+        />
+      </section>
 
       <Testimonials />
     </>

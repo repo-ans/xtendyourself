@@ -4,6 +4,7 @@ import PhotoGallery from "@/components/PhotoGallery";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
 const galleryImages = [
   { src: "/images/AVCalla-Brittany-WM-2-400x516.jpg", alt: "Hair color result, warm blonde balayage" },
@@ -13,9 +14,8 @@ const galleryImages = [
 ];
 
 export const metadata = buildMetadata({
-  title: "Hair Color Services | Highlights & Lowlights | xTend Yourself",
-  description:
-    "Highlights, lowlights, color correction, double process, and unicorn hair color at xTend Yourself Hair Salon. Book a consultation today.",
+  title: `Hair Color Services | ${CITY}, AZ | xTend Yourself`,
+  description: `Highlights, lowlights, color correction, double process, and unicorn hair color at xTend Yourself Hair Salon in ${CITY}, AZ. Book a consultation today.`,
   path: "/salon-services/hair-color-services",
   image: "/images/AVCalla-Brittany-WM-2-400x516.jpg",
 });
@@ -81,8 +81,9 @@ export default function HairColorServicesPage() {
           <h3 className="text-3xl font-semibold text-orange">
             Hair Color Changes, Double Process, Dimensional Color &amp; Color Correction
           </h3>
+          <p className="mt-1 text-sm font-semibold text-teal-dark">Dimensional Color: starting at $200.</p>
           <p className="mt-1 text-sm font-semibold text-teal-dark">
-            These processes require a consultation in order to determine actual cost.
+            Blonding, Double Process &amp; Color Correction: price upon consultation.
           </p>
           <p className="mt-3">
             Unhappy with your current hair color? Can&rsquo;t get that natural redhead look? Is your blonde
@@ -102,7 +103,8 @@ export default function HairColorServicesPage() {
         </div>
 
         <div>
-          <h3 className="text-3xl font-semibold text-orange">Blanket Hair Color</h3>
+          <h3 className="text-3xl font-semibold text-orange">Blanket Hair Color (Global Color)</h3>
+          <p className="mt-1 text-sm font-semibold text-teal-dark">Starting at $150.</p>
           <p className="mt-3">
             For an all over color, grey reduction color, touch-up, going all over lighter or darker or just
             getting a wash of color over your natural hair color.

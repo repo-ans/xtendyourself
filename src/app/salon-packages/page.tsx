@@ -3,6 +3,7 @@ import PriceTable from "@/components/PriceTable";
 import PhotoGallery from "@/components/PhotoGallery";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
 const galleryImages = [
   { src: "/images/AVCalla-Liz-2-400x516.jpg", alt: "Hair extension result, side view of layered extensions" },
@@ -12,9 +13,8 @@ const galleryImages = [
 ];
 
 export const metadata = buildMetadata({
-  title: "Salon Packages & Hair Extension Pricing | xTend Yourself",
-  description:
-    "Gold, Diamond, and Platinum hair extension packages plus haircut & color bundles — an at-a-glance pricing guide for xTend Yourself Hair Salon.",
+  title: `Salon Packages & Hair Extension Pricing | ${CITY}, AZ | xTend Yourself`,
+  description: `Gold, Diamond, and Platinum hair extension packages plus haircut & color bundles — an at-a-glance pricing guide for xTend Yourself Hair Salon in ${CITY}, AZ.`,
   path: "/salon-packages",
 });
 

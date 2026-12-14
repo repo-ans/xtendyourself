@@ -11,7 +11,7 @@ export const SITE = {
   // AZ" / "Scottsdale" on some pages, but every H1 and this address agree.
   city: "Cave Creek",
   region: "AZ",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://xtendyourself.netlify.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://xtendyourself.com").replace(/\/$/, ""),
   phone: "480-207-9996",
   phoneE164: "+14802079996",
   textNumber: "516-816-6452",
@@ -32,9 +32,17 @@ export const SITE = {
   // No posted hours or geo-coordinates were ever found on the live site (it's
   // an appointment-only private studio). Do not invent these — JSON-LD below
   // omits geo/openingHours until the client supplies them.
+  // Taken directly from the Footer copy ("Serving the greater Phoenix, AZ
+  // area. Also serving Williams, Parks, Flagstaff & surrounding areas
+  // seasonally and by appointment.") — used to drive areaServed in JSON-LD.
+  serviceAreas: ["Cave Creek, AZ", "Phoenix, AZ", "Williams, AZ", "Parks, AZ", "Flagstaff, AZ"],
 } as const;
 
 export const CITY = SITE.city;
+
+// Identifies this site's rows in the shared public.blog_posts Supabase table
+// (one table, multiple sites) — every query against it must filter on this.
+export const SUPABASE_SITE_KEY = "xtendyourself";
 
 export const fullAddress = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postalCode}, United States`;
 

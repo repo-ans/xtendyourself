@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { CITY } from "@/lib/nav";
+import { hairSalonReviewSchema } from "@/lib/structured-data";
 
 export const metadata = buildMetadata({
   title: `Client Reviews & Testimonials | ${CITY}, AZ | xTend Yourself`,
@@ -124,6 +125,10 @@ export default function TestimonialsPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Testimonials", path: "/about/testimonials" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hairSalonReviewSchema(reviews)) }}
+      />
       <PageHeader title="Xtend Yourself Reviews & Testimonials" />
 
       <div>

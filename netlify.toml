@@ -1,0 +1,9 @@
+# Force the Netlify default subdomain to the production domain. Non-production
+# contexts (deploy previews/branch deploys) are already noindex'd via the
+# X-Robots-Tag header in next.config.ts, which Netlify's Next Runtime applies
+# per-request — no separate rule needed here for that.
+[[redirects]]
+  from = "https://xtendyourself.netlify.app/*"
+  to = "https://xtendyourself.com/:splat"
+  status = 301
+  force = true

@@ -3,7 +3,7 @@ import { Numans, Palanquin } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Analytics from "@/components/Analytics";
+import Analytics, { GTM_ID } from "@/components/Analytics";
 import { SITE } from "@/lib/site";
 import { hairSalonSchema, websiteSchema } from "@/lib/structured-data";
 
@@ -53,6 +53,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-US" className={`${numans.variable} ${palanquin.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-white text-ink antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(hairSalonSchema()) }}

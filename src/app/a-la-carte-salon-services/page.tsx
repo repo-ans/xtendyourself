@@ -2,12 +2,11 @@ import PageHeader from "@/components/PageHeader";
 import PriceTable from "@/components/PriceTable";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { siteInfo } from "@/lib/nav";
+import { siteInfo, CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
-  title: "A La Carte Salon Services & Pricing | xTend Yourself",
-  description:
-    "Haircuts, color, highlights, and toner priced individually — see starting prices for every a la carte service at xTend Yourself Hair Salon.",
+  title: `A La Carte Salon Services & Pricing | ${CITY}, AZ | xTend Yourself`,
+  description: `Haircuts, color, highlights, and toner priced individually — see starting prices for every a la carte service at xTend Yourself Hair Salon in ${CITY}, AZ.`,
   path: "/a-la-carte-salon-services",
 });
 

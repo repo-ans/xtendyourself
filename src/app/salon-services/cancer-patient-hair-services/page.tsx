@@ -3,11 +3,11 @@ import PhotoGallery from "@/components/PhotoGallery";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
-  title: "Free Hair Services for Cancer Patients | xTend Yourself",
-  description:
-    "Complimentary scalp care, wig trimming, and a free post-chemo cut & color for cancer patients at xTend Yourself Hair Salon. A private, caring space.",
+  title: `Free Hair Services for Cancer Patients | ${CITY}, AZ | xTend Yourself`,
+  description: `Complimentary scalp care, wig trimming, and a free post-chemo cut & color for cancer patients at xTend Yourself Hair Salon in ${CITY}, AZ. A private, caring space.`,
   path: "/salon-services/cancer-patient-hair-services",
   image: "/images/Depositphotos_379731966_XL.jpg",
 });

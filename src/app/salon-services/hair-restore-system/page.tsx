@@ -4,11 +4,11 @@ import Testimonials from "@/components/Testimonials";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
-  title: "Hair Restore Enhancement System | xTend Yourself",
-  description:
-    "A lightweight, gentle mesh hair restoration system for thin, brittle, or chemo-related hair loss. Custom-built and fitted at xTend Yourself.",
+  title: `Hair Restore Enhancement System | ${CITY}, AZ | xTend Yourself`,
+  description: `A lightweight, gentle mesh hair restoration system for thin, brittle, or chemo-related hair loss. Custom-built and fitted at xTend Yourself in ${CITY}, AZ.`,
   path: "/salon-services/hair-restore-system",
   image: "/images/AVCalla-Amber-4.jpg",
 });

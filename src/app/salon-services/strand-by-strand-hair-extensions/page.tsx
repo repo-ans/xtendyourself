@@ -4,11 +4,11 @@ import PhotoGallery from "@/components/PhotoGallery";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema, faqSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
-  title: "Strand by Strand Hair Extensions | Fusion & Micro Link | xTend Yourself",
-  description:
-    "Fusion, micro link, shrink link, and strand by strand hair addition for thinning hair — natural, undetectable results. Call or text for a consultation.",
+  title: `Strand by Strand Hair Extensions | ${CITY}, AZ | xTend Yourself`,
+  description: `Fusion, micro link, shrink link, and strand by strand hair addition for thinning hair in ${CITY}, AZ — natural, undetectable results. Call or text for a consultation.`,
   path: "/salon-services/strand-by-strand-hair-extensions",
   image: "/images/Ashley-4-Cropped.jpg",
 });

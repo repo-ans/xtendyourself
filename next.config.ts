@@ -5,11 +5,23 @@ import type { NextConfig } from "next";
 // on *.netlify.app); the real production domain stays indexable.
 const isProduction = process.env.CONTEXT ? process.env.CONTEXT === "production" : true;
 
+// NODE_ENV is "production" for `next build`/`next start`, "development" for
+// `next dev`. Distinct from isProduction above (which is about Netlify
+// deploy context, not dev vs. build) — needed separately below so immutable
+// caching never applies to `next dev`'s chunks, which reuse the same URL
+// across edits and would otherwise get stuck cached forever in the browser.
+const isBuiltForProduction = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
+  images: {
+    // Blog post cover images uploaded via the n8n workflow are public
+    // Supabase Storage URLs, not local files.
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -20,15 +32,20 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      // Long-cache immutable static assets (hashed build output + public images).
-      {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
+      // Long-cache immutable static assets (hashed build output + public
+      // images) — production only; see isBuiltForProduction above.
+      ...(isBuiltForProduction
+        ? [
+            {
+              source: "/_next/static/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+            {
+              source: "/images/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+          ]
+        : []),
       // Non-production deploys (Netlify previews/branch deploys) must not be indexed.
       ...(isProduction
         ? []
