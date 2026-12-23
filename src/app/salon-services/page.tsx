@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SplitBanner from "@/components/SplitBanner";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
@@ -87,6 +88,12 @@ export default function SalonServicesPage() {
             "Extend your talent and gifts to those who need them.",
           ]}
         />
+        <Link
+          href="/salon-services/xtend-after-chemo"
+          className="mt-4 inline-block font-semibold text-white underline underline-offset-4 hover:text-white/80"
+        >
+          Learn more about the Xtend it After Chemo program
+        </Link>
       </SplitBanner>
 
       <SplitBanner image="/images/hair-restore-2-400x516.jpg" alt="Hair restore enhancement system" bgColor="#00bf92" reverse>
@@ -107,6 +114,12 @@ export default function SalonServicesPage() {
         <List
           items={["Wig trimming", "Wig cutting and style", "Minor wig alterations", "Wig care and cleaning advice"]}
         />
+        <Link
+          href="/salon-services/cancer-patient-hair-services"
+          className="mt-4 inline-block font-semibold text-white underline underline-offset-4 hover:text-white/80"
+        >
+          Learn more about free hair services for cancer patients
+        </Link>
       </SplitBanner>
     </>
   );

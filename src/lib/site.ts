@@ -21,7 +21,11 @@ export const SITE = {
   instagram: "https://www.instagram.com/xtendyourself/",
   defaultDescription:
     "xTend Yourself Hair Salon in Cave Creek, AZ — hair extensions, hair color, and complimentary services for cancer patients. By appointment only. Call or text to book.",
-  // Supplied directly by the client.
+  // Supplied directly by the client. The salon is a private, by-appointment
+  // home studio — streetAddress is held back from public/structured data
+  // until Niki and the CEO decide whether to publish it (see SEO_CHANGES.md).
+  // Flip to true only after that decision is made.
+  showStreetAddress: false,
   address: {
     street: "40411 N 69th Pl",
     city: "Cave Creek",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SplitBanner from "@/components/SplitBanner";
 import PhotoGallery from "@/components/PhotoGallery";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -88,6 +89,13 @@ export default function CancerPatientHairServicesPage() {
           Salon!
         </p>
         <p className="text-xl font-semibold">Be healthy! Be happy! Be good to yourself!</p>
+        <p>
+          Ready for hair extensions after treatment? See our{" "}
+          <Link href="/salon-services/xtend-after-chemo" className="font-semibold text-teal-dark hover:underline">
+            Xtend it After Chemo program
+          </Link>
+          .
+        </p>
 
         <PhotoGallery images={galleryImages} />
       </section>

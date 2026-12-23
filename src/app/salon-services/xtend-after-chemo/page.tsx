@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SplitBanner from "@/components/SplitBanner";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
@@ -5,7 +6,7 @@ import { serviceSchema } from "@/lib/structured-data";
 import { CITY } from "@/lib/nav";
 
 export const metadata = buildMetadata({
-  title: `Hair Extensions for Cancer Survivors | ${CITY}, AZ | xTend Yourself`,
+  title: `Xtend it After Chemo Program | ${CITY}, AZ | xTend Yourself`,
   description:
     "A custom hair extension package for cancer survivors and anyone with hair loss — top-quality hair, full install, and ongoing maintenance.",
   path: "/salon-services/xtend-after-chemo",
@@ -58,7 +59,7 @@ export default function XtendAfterChemoPage() {
         minHeight={560}
         priority
       >
-        <h1 className="text-3xl font-bold sm:text-4xl">Hair Extensions for Cancer Survivors</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl">The Xtend it After Chemo Program</h1>
 
         <p className="mt-5 text-white/95">
           Xtend Yourself is not just our name, it is our motto, and we try to live by that motto every day.
@@ -135,6 +136,16 @@ export default function XtendAfterChemoPage() {
             hair (the shorter the hair the longer it takes). If you are unable to comfortably sit that long,
             we can break the services up into 2 days, back-to-back for your comfort. For up-lift
             appointments, plan on 5-8 hours in the salon.
+          </p>
+          <p>
+            Currently in treatment? We also provide{" "}
+            <Link
+              href="/salon-services/cancer-patient-hair-services"
+              className="font-semibold text-teal-dark hover:underline"
+            >
+              complimentary wig trimming and scalp care for cancer patients
+            </Link>
+            .
           </p>
           <p>
             Please don&rsquo;t hesitate to call or email us with all your questions. If you know someone who

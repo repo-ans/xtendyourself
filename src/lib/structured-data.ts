@@ -18,7 +18,7 @@ export function hairSalonSchema() {
     image: `${SITE.url}/images/xtend-yourself-logo-glow-teal.png`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: SITE.address.street,
+      ...(SITE.showStreetAddress ? { streetAddress: SITE.address.street } : {}),
       addressLocality: SITE.address.city,
       addressRegion: SITE.address.region,
       postalCode: SITE.address.postalCode,

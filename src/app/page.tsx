@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import Testimonials from "@/components/Testimonials";
 import PatternDivider from "@/components/PatternDivider";
@@ -59,6 +60,17 @@ export default function Home() {
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg text-ink/70">
             Offering haircuts, hair coloring and hair extensions to fit every budget.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-ink/70">
+            We also offer{" "}
+            <Link href="/salon-services/cancer-patient-hair-services" className="font-semibold text-teal-dark hover:underline">
+              complimentary hair services for cancer patients
+            </Link>{" "}
+            and the{" "}
+            <Link href="/salon-services/xtend-after-chemo" className="font-semibold text-teal-dark hover:underline">
+              Xtend it After Chemo hair extension program
+            </Link>{" "}
+            for cancer survivors.
           </p>
           <div className="mx-auto mt-6 h-px w-16 bg-ink/20" />
         </div>
