@@ -73,6 +73,9 @@ export default function Footer() {
           <SocialIcons />
         </div>
       </div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
+        Designed and Developed By Aniya Network Solutions Inc.
+      </div>
     </footer>
   );
 }
